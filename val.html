@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vakentine?</title>
+  <style>
+    :root{
+      --bg1:#ffeff6;
+      --bg2:#ffe3f1;
+      --card:#ffffffcc;
+      --text:#2a1230;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      overflow:hidden;
+      padding: 18px;
+    }
+
+    /* floating hearts */
+    .heart{
+      position:fixed;
+      bottom:-40px;
+      font-size:22px;
+      opacity:.25;
+      animation: floatUp linear infinite;
+      user-select:none;
+      pointer-events:none;
+    }
+    @keyframes floatUp{
+      from { transform: translateY(0) rotate(0deg); }
+      to   { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    .card{
+      width:min(760px, 92vw);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid #ffffffaa;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.12);
+      text-align:center;
+      position:relative;
+    }
+
+    /* "page" transitions */
+    .page{
+      display:none;
+      animation: popIn .18s ease-out;
+    }
+    .page.active{
+      display:block;
+    }
+    @keyframes popIn{
+      from { transform: scale(.98); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    h1{
+      margin: 6px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: .3px;
+    }
+    .sub{
+      margin: 0 0 18px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      opacity:.85;
+    }
+
+    .buttons{
+      display:flex;
+      gap: 14px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      margin: 18px 0 10px;
+      position: relative;
+      min-height: 90px;
+    }
+
+    /* YES is intentionally bigger */
+    .btn{
+      border:none;
+      border-radius: 18px;
+      cursor:pointer;
+      transition: transform .08s ease, filter .2s ease;
+      font-weight: 800;
+      letter-spacing:.4px;
+    }
+    .btn:active{ transform: translateY(2px) scale(.99); }
+
+    .yes{
+      font-size: clamp(26px, 3vw, 34px);
+      padding: 18px 34px;
+      min-width: 220px;
+      background: linear-gradient(135deg, #ff3d7f, #ff7ab0);
+      color:white;
+      box-shadow: 0 14px 26px rgba(255, 61, 127, .28);
+    }
+    .yes:hover{ filter: brightness(1.05); }
+
+    .no{
+      font-size: clamp(14px, 1.7vw, 16px);
+      padding: 10px 16px;
+      min-width: 110px;
+      background: #f1f1f6;
+      color:#3b2a45;
+      box-shadow: 0 10px 18px rgba(0,0,0,.08);
+      opacity:.9;
+
+      /* smooth scoot motion */
+      transition: left .12s ease, top .12s ease, transform .12s ease, filter .2s ease;
+      position: relative; /* will switch to absolute once we start scooting */
+    }
+    .no:hover{ filter: brightness(.98); }
+
+    .result{
+      margin-top: 14px;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 700;
+      min-height: 32px;
+    }
+
+    .footer{
+      margin-top: 18px;
+      font-size: 14px;
+      opacity: .75;
+    }
+
+    .tag{
+      display:inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffffb0;
+      border: 1px solid #ffffffcc;
+      font-size: 13px;
+      opacity:.85;
+    }
+
+    /* yay page */
+    .yayTitle{
+      font-size: clamp(34px, 5vw, 58px);
+      margin: 8px 0 10px;
+    }
+    .yayText{
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 700;
+      opacity: .9;
+      margin: 0 0 18px;
+    }
+    .backBtn{
+      font-size: 16px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #ffffffb0;
+      border: 1px solid #ffffffcc;
+      color: var(--text);
+      font-weight: 800;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- hearts -->
+  <div class="heart" style="left:8%;  animation-duration: 10s; animation-delay: 0s;">💗</div>
+  <div class="heart" style="left:18%; animation-duration: 13s; animation-delay: 2s;">💘</div>
+  <div class="heart" style="left:32%; animation-duration: 11s; animation-delay: 1s;">💞</div>
+  <div class="heart" style="left:50%; animation-duration: 14s; animation-delay: 3s;">💖</div>
+  <div class="heart" style="left:66%; animation-duration: 12s; animation-delay: .5s;">💝</div>
+  <div class="heart" style="left:78%; animation-duration: 15s; animation-delay: 2.5s;">💓</div>
+  <div class="heart" style="left:90%; animation-duration: 12s; animation-delay: 1.5s;">💗</div>
+
+  <main class="card">
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="pageAsk">
+      <div class="tag">for Ruth 💘</div>
+      <h1>Colette, will you be my valentine?</h1>
+      <p class="sub">say yes… or else 😄</p>
+
+      <div class="buttons" id="buttonArea">
+        <button class="btn yes" id="yesBtn">YES!!! 💖</button>
+        <button class="btn no" id="noBtn">no</button>
+      </div>
+
+      <div class="result" id="result"></div>
+
+      <div class="footer">from <strong>big mama</strong></div>
+    </section>
+
+    <!-- PAGE 2 (same file) -->
+    <section class="page" id="pageYay">
+      <div class="tag">💘 type shiiii</div>
+      <div class="yayTitle">YAYYYY!!! 💖</div>
+      <p class="yayText">see you soon (in spirit)</p>
+      <button class="btn backBtn" id="backBtn">back</button>
+      <div class="footer">from <strong>big mama</strong></div>
+    </section>
+
+  </main>
+
+  <script>
+    const result = document.getElementById("result");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const backBtn = document.getElementById("backBtn");
+    const area = document.getElementById("buttonArea");
+
+    const pageAsk = document.getElementById("pageAsk");
+    const pageYay = document.getElementById("pageYay");
+
+    function showPage(which) {
+      if (which === "yay") {
+        pageAsk.classList.remove("active");
+        pageYay.classList.add("active");
+      } else {
+        pageYay.classList.remove("active");
+        pageAsk.classList.add("active");
+        result.textContent = "";
+      }
+    }
+
+    yesBtn.addEventListener("click", () => showPage("yay"));
+    backBtn.addEventListener("click", () => showPage("ask"));
+
+    // Turn the NO button into an absolute-positioned element exactly where it currently is
+    function lockToAbsolutePosition() {
+      if (noBtn.dataset.locked === "1") return;
+
+      const areaRect = area.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const left = btnRect.left - areaRect.left;
+      const top  = btnRect.top  - areaRect.top;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = `${left}px`;
+      noBtn.style.top  = `${top}px`;
+
+      noBtn.dataset.locked = "1";
+    }
+
+    // Scoot a little bit, but keep within the button area
+    function scoot() {
+      lockToAbsolutePosition();
+
+      const areaRect = area.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // current position relative to the area
+      let left = parseFloat(noBtn.style.left) || (btnRect.left - areaRect.left);
+      let top  = parseFloat(noBtn.style.top)  || (btnRect.top  - areaRect.top);
+
+      // small random nudge
+      const step = 35; // how far it can scoot each time (px)
+      const dx = (Math.random() * 2 - 1) * step;
+      const dy = (Math.random() * 2 - 1) * step;
+
+      left += dx;
+      top  += dy;
+
+      // clamp to stay inside the area
+      const btnW = btnRect.width;
+      const btnH = btnRect.height;
+
+      const minLeft = 0;
+      const minTop  = 0;
+      const maxLeft = Math.max(0, areaRect.width - btnW);
+      const maxTop  = Math.max(0, areaRect.height - btnH);
+
+      left = Math.min(maxLeft, Math.max(minLeft, left));
+      top  = Math.min(maxTop,  Math.max(minTop,  top));
+
+      noBtn.style.left = `${left}px`;
+      noBtn.style.top  = `${top}px`;
+      noBtn.style.transform = `rotate(${(Math.random() * 10 - 5).toFixed(1)}deg)`;
+
+      result.textContent = " nigga why you tryna click no🤨...";
+    }
+
+    // Hover and tap triggers
+    noBtn.addEventListener("mouseenter", scoot);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); scoot(); });
+
+    // Mobile: tap/press
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      scoot();
+    }, { passive: false });
+
+    // If the window resizes, reset lock so it can re-lock accurately next time
+    window.addEventListener("resize", () => {
+      noBtn.dataset.locked = "0";
+      noBtn.style.position = "relative";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      noBtn.style.transform = "";
+    });
+  </script>
+</body>
+</html>
